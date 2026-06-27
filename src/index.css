@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Ciclo de Estudos — sistema de design
+   Paleta derivada da logo (índigo profundo) e dos mockups (roxo vibrante).
+   ========================================================================== */
+
+:root {
+  /* Marca */
+  --brand-navy: #1e1b6e;        /* fundo da logo */
+  --primary: #6246ea;           /* ações principais */
+  --primary-600: #553ad6;
+  --primary-700: #4a31c0;
+  --primary-soft: #efeaff;      /* fundo de chips/realces suaves */
+  --primary-softer: #f6f3ff;
+
+  /* Superfícies (tema claro do app) */
+  --bg: #f5f5fb;
+  --surface: #ffffff;
+  --surface-2: #fafaff;
+  --border: #ebe9f4;
+  --border-strong: #ddd9ec;
+
+  /* Texto */
+  --text: #1c1a33;
+  --text-2: #5c5a72;
+  --text-3: #9a98ad;
+
+  /* Sidebar escura */
+  --side-bg: #0e1330;
+  --side-bg-2: #161c3d;
+  --side-text: #c7cad8;
+  --side-text-dim: #8a8fa6;
+  --side-active: #2a2f5a;
+
+  /* Status */
+  --met: #22c55e;
+  --partial: #eab308;
+  --missed: #ef4444;
+  --none: #cbd5e1;
+  --met-bg: #ecfdf3;
+  --partial-bg: #fefce8;
+  --missed-bg: #fef2f2;
+
+  /* Sombra / raios */
+  --shadow-sm: 0 1px 2px rgba(28, 26, 51, 0.05);
+  --shadow: 0 4px 16px rgba(28, 26, 51, 0.06);
+  --shadow-lg: 0 16px 48px rgba(28, 26, 51, 0.14);
+  --r-sm: 10px;
+  --r: 14px;
+  --r-lg: 20px;
+
+  --font: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { overflow-x: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root { min-height: 100%; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+p { margin: 0; }
+button { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d9d6e8; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #c4c0db; background-clip: padding-box; }
+
+/* ------------------------------- Botões --------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: var(--r-sm);
+  padding: 11px 18px; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(98,70,234,.28); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-600); }
+
+.btn-outline { background: var(--surface); color: var(--primary); border-color: var(--border-strong); }
+.btn-outline:hover:not(:disabled) { background: var(--primary-softer); border-color: var(--primary); }
+
+.btn-ghost { background: transparent; color: var(--text-2); }
+.btn-ghost:hover:not(:disabled) { background: #f0eff7; color: var(--text); }
+
+.btn-danger { background: var(--surface); color: var(--missed); border-color: #f6cccc; }
+.btn-danger:hover:not(:disabled) { background: var(--missed-bg); }
+
+.btn-block { width: 100%; }
+.btn-lg { padding: 14px 22px; font-size: 15.5px; }
+
+/* ------------------------------- Cartões -------------------------------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+}
+.card-pad { padding: 22px; }
+
+/* ------------------------------- Campos --------------------------------- */
+.field-label { display: block; font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.field-hint { font-size: 12.5px; color: var(--text-3); margin-top: 6px; }
+.req { color: var(--missed); }
+
+.field {
+  width: 100%; padding: 12px 14px; font-size: 14.5px; font-family: inherit;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); transition: border-color .15s, box-shadow .15s;
+}
+.field::placeholder { color: var(--text-3); }
+.field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(98,70,234,.15); }
+
+.field-icon { position: relative; }
+.field-icon .field { padding-left: 42px; }
+.field-icon > svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+.field-icon .eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--text-3); padding: 2px; display: flex; }
+.field-icon .eye:hover { color: var(--text-2); }
+
+select.field { appearance: none; cursor: pointer; }
+
+/* ------------------------------- Badges --------------------------------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; }
+.badge-green { background: var(--met-bg); color: #15803d; }
+.badge-soft { background: var(--primary-soft); color: var(--primary-700); }
+
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* ------------------------- Barra de progresso --------------------------- */
+.progress { height: 8px; border-radius: 999px; background: #ecebf3; overflow: hidden; }
+.progress > span { display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #16a34a); transition: width .4s ease; }
+
+/* --------------------------- Layout do shell ---------------------------- */
+.app-shell { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+.main { min-width: 0; padding: 30px 36px 48px; }
+
+.page-head { margin-bottom: 22px; }
+.page-head h1 { font-size: 30px; }
+.page-head p { color: var(--text-2); margin-top: 4px; font-size: 14.5px; }
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.muted { color: var(--text-2); }
+.dim { color: var(--text-3); }
+
+/* utilidades de espaçamento */
+.gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .main { padding: 20px 16px 40px; }
+}

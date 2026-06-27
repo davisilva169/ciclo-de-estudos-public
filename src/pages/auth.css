@@ -1,0 +1,85 @@
+/* Telas fora do app: seleção e criação de perfil */
+
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; position: relative; }
+
+/* Tela de seleção: paisagem roxa de fundo */
+.auth-scene { color: #fff; overflow: hidden; background: #2a2370; }
+.auth-bg { position: absolute; inset: 0; z-index: 0;
+  background-size: cover; background-position: center bottom; background-repeat: no-repeat; }
+.auth-scene::after { /* leve escurecida no topo p/ contraste do título */
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(20,16,70,.55) 0%, rgba(20,16,70,.05) 38%, rgba(20,16,70,0) 60%);
+}
+.auth-scene > .auth-inner { position: relative; z-index: 2; }
+
+.auth-light { background: var(--bg); }
+
+.auth-inner { width: 100%; max-width: 430px; display: flex; flex-direction: column; align-items: center; }
+
+.auth-logo { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.auth-scene .auth-logo { filter: drop-shadow(0 0 1px rgba(255,255,255,.2)); }
+.auth-title { font-size: 34px; font-weight: 800; margin-top: 20px; }
+.auth-subtitle { font-size: 16px; opacity: .85; margin-top: 6px; font-weight: 500; }
+
+.auth-card { background: var(--surface); color: var(--text); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg); padding: 28px 26px; width: 100%; margin-top: 28px; }
+
+.auth-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--primary-soft);
+  display: grid; place-items: center; color: var(--primary); margin: 0 auto 14px; }
+.auth-card h2 { font-size: 22px; text-align: center; }
+.auth-card .auth-card-sub { text-align: center; color: var(--text-2); font-size: 14px; margin-top: 6px; line-height: 1.5; }
+
+.profiles-label { font-size: 12.5px; font-weight: 700; color: var(--text-3); text-transform: none; margin: 22px 0 10px; }
+.profile-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; margin-bottom: 10px;
+}
+.profile-item:hover { border-color: var(--primary); background: var(--primary-softer); }
+.profile-item .pi-avatar { width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px; }
+.profile-item .pi-info { flex: 1; min-width: 0; }
+.profile-item .pi-info strong { display: block; font-size: 15px; }
+.profile-item .pi-info small { color: var(--text-3); font-size: 12.5px; }
+
+.auth-or { display: flex; align-items: center; gap: 14px; color: var(--text-3); font-size: 13px; margin: 6px 0 16px; }
+.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.auth-back { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; gap: 8px;
+  background: none; border: none; cursor: pointer; color: var(--text-2); font-weight: 600; font-size: 14.5px; padding: 8px; border-radius: 8px; }
+.auth-back:hover { color: var(--text); background: #ececf5; }
+
+.auth-info-box { display: flex; gap: 10px; background: var(--primary-soft); color: var(--primary-700);
+  border-radius: var(--r); padding: 12px 14px; font-size: 13px; line-height: 1.45; margin-top: 14px; }
+.auth-info-box svg { flex: none; margin-top: 1px; }
+
+.auth-error { color: var(--missed); font-size: 13px; margin-top: 8px; font-weight: 600; }
+
+/* --- conta na nuvem na tela de seleção --- */
+.acc-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 10px 12px; margin-bottom: 18px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--primary-softer);
+  font-size: 13.5px; color: var(--text);
+}
+.acc-bar.acc-login { cursor: pointer; transition: border-color .12s, background .12s; }
+.acc-bar.acc-login:hover { border-color: var(--primary); }
+.acc-info { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.acc-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.acc-btn {
+  display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px;
+  padding: 6px 10px; border-radius: 9px; cursor: pointer;
+}
+.acc-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.acc-btn:disabled { opacity: .6; cursor: default; }
+.acc-btn.ghost { padding: 6px 8px; }
+.auth-ok { color: var(--met); font-size: 13px; font-weight: 600; }
+
+.cloud-tabs { display: flex; gap: 6px; background: var(--primary-softer); padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+.cloud-tabs button { flex: 1; border: none; background: none; padding: 8px; border-radius: 7px; font-weight: 700; font-size: 13.5px; color: var(--text-2); cursor: pointer; }
+.cloud-tabs button.sel { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }

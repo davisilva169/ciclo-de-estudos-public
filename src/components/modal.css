@@ -1,0 +1,17 @@
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(20, 18, 45, .45);
+  backdrop-filter: blur(3px); display: grid; place-items: center; padding: 20px; z-index: 100;
+  animation: fade .15s ease;
+}
+.modal {
+  width: 100%; background: var(--surface); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg); animation: pop .18s ease;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 0; }
+.modal-head h3 { font-size: 19px; }
+.modal-x { background: none; border: none; cursor: pointer; color: var(--text-3); display: flex; padding: 4px; border-radius: 8px; }
+.modal-x:hover { background: #f0eff7; color: var(--text); }
+.modal-body { padding: 16px 22px 22px; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
